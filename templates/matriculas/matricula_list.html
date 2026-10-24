@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Matrículas · AcademiaUCC{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Matrículas</h1>
+  <a href="{% url 'matriculas:nueva' %}" class="btn btn-ucc">+ Nueva matrícula</a>
+</div>
+<table class="table table-hover align-middle">
+  <thead class="table-light">
+    <tr><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Estado</th><th>Nota</th><th class="text-end">Acciones</th></tr>
+  </thead>
+  <tbody>
+  {% for m in object_list %}
+    <tr>
+      <td>{{ m.estudiante.nombre_completo }}</td>
+      <td>{{ m.curso }}</td>
+      <td>{{ m.fecha|date:"d/m/Y" }}</td>
+      <td>{% if m.esta_activa %}<span class="badge text-bg-success">Activa</span>
+          {% else %}<span class="badge text-bg-secondary">Retirada</span>{% endif %}</td>
+      <td>{{ m.nota|default:"—" }}</td>
+      <td class="text-end">
+        {% if m.esta_activa %}
+        <a href="{% url 'matriculas:nota' m.pk %}" class="btn btn-sm btn-outline-primary">Calificar</a>
+        <form method="post" action="{% url 'matriculas:retirar' m.pk %}" class="d-inline"
+              onsubmit="return confirm('¿Retirar esta matrícula?')">
+          {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Retirar</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-center text-muted py-4">Aún no hay matrículas.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% include "partials/paginacion.html" %}
+{% endblock %}

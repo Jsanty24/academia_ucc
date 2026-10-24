@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="h3 mb-3">Nueva matrícula</h1>
+{% include "partials/formulario.html" with cancelar_url="matriculas:lista" %}
+{% endblock %}
