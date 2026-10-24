@@ -1,0 +1,4 @@
+:root { --ucc-azul: #003865; --ucc-verde: #00843D; }
+.barra-ucc { background-color: var(--ucc-azul); }
+.btn-ucc { background-color: var(--ucc-verde); color: #fff; }
+.btn-ucc:hover { background-color: #006b31; color: #fff; }
