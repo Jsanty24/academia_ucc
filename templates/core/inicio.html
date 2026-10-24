@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Panel · AcademiaUCC{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-4">Panel general</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body">
+    <div class="display-6">{{ resumen.estudiantes }}</div>
+    <div class="text-muted">Estudiantes activos</div></div></div></div>
+  <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body">
+    <div class="display-6">{{ resumen.cursos }}</div>
+    <div class="text-muted">Cursos activos</div></div></div></div>
+  <div class="col-md-4"><div class="card text-center shadow-sm"><div class="card-body">
+    <div class="display-6">{{ resumen.matriculas }}</div>
+    <div class="text-muted">Matrículas activas</div></div></div></div>
+</div>
+<h2 class="h5">Cursos más demandados</h2>
+<table class="table">
+  <thead class="table-light"><tr><th>Código</th><th>Curso</th><th>Ocupación</th></tr></thead>
+  <tbody>
+  {% for c in cursos_top %}
+    <tr><td>{{ c.codigo }}</td><td>{{ c.nombre }}</td>
+    <td>{{ c.total_matriculados }} / {{ c.cupo_maximo }}</td></tr>
+  {% empty %}
+    <tr><td colspan="3" class="text-muted">Aún no hay matrículas.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
