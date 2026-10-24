@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="h3 mb-3">{% if object %}Editar{% else %}Nuevo{% endif %} estudiante</h1>
+{% include "partials/formulario.html" with cancelar_url="estudiantes:lista" %}
+{% endblock %}
