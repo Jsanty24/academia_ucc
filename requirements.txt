@@ -1,3 +1,4 @@
 Django~=5.2.0            # acepta parches 5.2.x, no saltos de versión que rompan tu código
 djangorestframework>=3.16
 python-decouple>=3.8
+whitenoise>=6.7
