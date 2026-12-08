@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titulo %}Ingresar · AcademiaUCC{% endblock %}
+{% block titulo %}Ingresar · {{ NOMBRE_ACADEMIA }}{% endblock %}
 {% block contenido %}
 <div class="row justify-content-center">
   <div class="col-md-5 col-lg-4">
@@ -17,6 +17,14 @@
           <input type="password" name="password" class="form-control" required></div>
         <button class="btn btn-ucc w-100">Entrar</button>
       </form>
+      {% if MODO_DEMO %}
+      <hr>
+      <p class="small text-muted mb-2">¿Solo quieres conocer el sistema? Entra con datos de ejemplo.</p>
+      <form method="post" action="{% url 'core:demo' %}">
+        {% csrf_token %}
+        <button class="btn btn-outline-secondary w-100">Entrar como demo</button>
+      </form>
+      {% endif %}
     </div></div>
   </div>
 </div>

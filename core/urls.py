@@ -6,4 +6,5 @@ app_name = "core"
 
 urlpatterns = [
     path("", views.InicioView.as_view(), name="inicio"),
+    path("demo/", views.EntrarDemoView.as_view(), name="demo"),
 ]
